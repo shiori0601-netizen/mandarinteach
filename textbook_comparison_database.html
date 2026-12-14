@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材比對資料庫</title>
+<style>
+:root{--green:#245b4a;--light:#eaf3ef;--ink:#24312d;--muted:#687872;--line:#dce6e1;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1e4e40,#39745e);color:white;padding:34px 20px}.wrap{max-width:900px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;opacity:.8}h1{font-size:clamp(25px,5vw,34px);line-height:1.25;margin:8px 0}header p{margin:8px 0 0;color:#e5f0eb}
+main{max-width:900px;margin:24px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1d41330b}h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:13px}.resource{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}
+.resource strong{display:block}.resource a{display:inline-block;color:var(--green);font-weight:700;text-decoration:none;border:1px solid #b8d0c5;border-radius:9px;padding:9px 13px;white-space:nowrap}.resource a:hover{background:var(--light)}
+.steps{padding-left:22px;margin:10px 0}.steps li{margin:8px 0}
+label{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}input,textarea{width:100%;border:1px solid #cbd9d2;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--green);color:white}.secondary{background:var(--light);color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.status{font-size:13px;color:var(--green);min-height:20px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:600px){header{padding:27px 18px}.panel{padding:17px}.resource{align-items:flex-start;flex-direction:column}.resource a{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">華語教學備課工具 · TOOL 04</div>
+<h1>教材比對資料庫</h1>
+<p>連結國家教育研究院「華語文語料庫與能力基準應用系統」，作為教材與詞彙程度查詢的外部參考入口。</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>01｜國家教育研究院資源</h2>
+<div class="resource">
+<div>
+<strong>華語文語料庫與能力基準應用系統（COCT）</strong>
+<div class="muted">國家教育研究院｜官方外部查詢網站</div>
+</div>
+<a href="https://coct.naer.edu.tw/" target="_blank" rel="noopener noreferrer">開啟國教院網站 ↗</a>
+</div>
+<p class="muted">點擊後會在新分頁開啟官方網站。實際可查詢的功能、分類與資料，以該網站目前提供的內容為準。</p>
+</section>
+
+<section class="panel">
+<h2>02｜教材比對紀錄</h2>
+<p class="muted">查詢官方網站後，可在這裡記錄不同教材中的詞彙、程度與使用情況。此區是個人備課紀錄，不會自動連線或擷取國教院網站資料。</p>
+<label for="term">查詢的生詞／語法點</label>
+<input id="term" placeholder="例如：打折／把字句">
+<label for="book">教材名稱與冊次</label>
+<input id="book" placeholder="例如：當代中文課程 2">
+<label for="level">國教院網站查詢結果／程度資訊</label>
+<textarea id="level" placeholder="請將你在官方網站查到的相關資訊記錄在這裡。"></textarea>
+<label for="note">比對備註</label>
+<textarea id="note" placeholder="例如：教材中的例句、詞義差異、教學順序、需要補充的內容。"></textarea>
+<div class="actions">
+<button onclick="saveRecord()">加入本頁紀錄</button>
+<button class="secondary" onclick="copyRecords()">複製紀錄</button>
+<button class="secondary" onclick="downloadRecords()">下載紀錄 TXT</button>
+</div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<h2>03｜教材比對建議流程</h2>
+<ol class="steps">
+<li>先在國教院官方網站搜尋目標生詞或語法相關資訊。</li>
+<li>記錄網站提供的詞彙、分級或語料資訊；若沒有查到，請標示「未查得」，不要自行推定。</li>
+<li>回到課本或教師講義，記錄該教材如何呈現這個詞彙或語法。</li>
+<li>比較教材與查詢資料的差異，整理成備課時需要注意的事項。</li>
+</ol>
+<p class="muted">提醒：本工具提供外部資源入口與人工比對紀錄，不代表國教院官方資料庫，也不會自動判定教材等級。</p>
+</section>
+</main>
+<footer>華語教學備課系統｜教材比對資料庫</footer>
+<script>
+let records=[];
+const val=id=>document.getElementById(id).value.trim();
+function saveRecord(){
+ const term=val('term'),status=document.getElementById('status');
+ if(!term){status.textContent='請先輸入生詞或語法點。';document.getElementById('term').focus();return;}
+ records.push({term,book:val('book'),level:val('level'),note:val('note')});
+ status.textContent=`已加入本頁紀錄，目前共 ${records.length} 筆。`;
+ ['term','book','level','note'].forEach(id=>document.getElementById(id).value='');
+}
+function formatRecords(){
+ if(!records.length)return '';
+ return records.map((r,i)=>`【紀錄 ${i+1}】\n查詢項目：${r.term}\n教材名稱：${r.book||'未填寫'}\n國教院查詢結果／程度資訊：\n${r.level||'未填寫'}\n比對備註：\n${r.note||'未填寫'}`).join('\n\n--------------------\n\n');
+}
+async function copyRecords(){
+ const t=formatRecords(),s=document.getElementById('status');
+ if(!t){s.textContent='目前沒有紀錄，請先加入一筆。';return;}
+ try{await navigator.clipboard.writeText(t);s.textContent='已複製全部紀錄。';}
+ catch(e){s.textContent='複製功能無法使用，請改用下載 TXT。';}
+}
+function downloadRecords(){
+ const t=formatRecords(),s=document.getElementById('status');
+ if(!t){s.textContent='目前沒有紀錄，請先加入一筆。';return;}
+ const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download='教材比對紀錄.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);s.textContent='已開始下載紀錄 TXT。';
+}
+</script>
+</body></html>
