@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    :root {
+      --green: #245b4a;
+      --green-light: #eaf3ef;
+      --ink: #24312d;
+      --muted: #687872;
+      --line: #dce6e1;
+      --bg: #f5f8f6;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e4e40, #39745e);
+      color: white; padding: 34px 20px 30px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .eyebrow { font-size: 12px; letter-spacing: .14em; opacity: .8; }
+    h1 { margin: 8px 0; font-size: clamp(25px, 5vw, 34px); line-height: 1.25; }
+    header p { margin: 8px 0 0; color: #e5f0eb; }
+    main { max-width: 900px; margin: 24px auto 50px; padding: 0 16px; }
+    .panel {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 5px 18px rgba(29, 65, 51, .045);
+    }
+    h2 { font-size: 19px; margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .field { margin-bottom: 15px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-weight: 650; font-size: 14px; margin-bottom: 6px; }
+    .hint { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 2px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #cbd9d2; border-radius: 10px;
+      padding: 11px 12px; font: inherit; color: var(--ink); background: white;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,91,74,.11); }
+    textarea { min-height: 125px; resize: vertical; }
+    .small-area { min-height: 82px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    button {
+      border: 0; border-radius: 10px; padding: 11px 17px; font: inherit;
+      font-weight: 650; cursor: pointer;
+    }
+    .primary { background: var(--green); color: white; }
+    .secondary { background: var(--green-light); color: var(--green); }
+    .ghost { background: #f0f3f1; color: #47564f; }
+    button:active { transform: translateY(1px); }
+    #output { min-height: 260px; background: #fbfdfc; }
+    .note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+    .status { min-height: 22px; color: var(--green); font-size: 13px; margin-top: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 28px; }
+    @media (max-width: 650px) {
+      .grid { grid-template-columns: 1fr; gap: 0; }
+      .panel { padding: 17px; }
+      header { padding: 27px 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">華語教學備課工具 · TOOL 01</div>
+      <h1>生詞簡報製作提示詞生成器</h1>
+      <p>輸入生詞與教學需求，自動整理成可交給 AI 製作教學簡報的提示詞。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>01｜輸入生詞內容</h2>
+      <div class="field">
+        <label for="words">生詞清單 <span class="hint">每行一個生詞；可加上詞性或備註，例如：打折（動詞／名詞）</span></label>
+        <textarea id="words" placeholder="打折&#10;逛街&#10;試穿&#10;合身"></textarea>
+      </div>
+      <div class="field">
+        <label for="context">課文、課程主題或補充資料（選填）</label>
+        <textarea id="context" class="small-area" placeholder="例如：主題是購物，學生要學會詢問價格、尺寸與試穿衣服。"></textarea>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>02｜設定教學對象</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="level">學生程度</label>
+          <select id="level">
+            <option>初級（A1–A2）</option>
+            <option selected>中級（B1–B2）</option>
+            <option>高級（C1–C2）</option>
+            <option>依輸入資料判斷</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="age">學生對象</label>
+          <select id="age">
+            <option>成人學習者</option>
+            <option>大學生</option>
+            <option>青少年</option>
+            <option>兒童</option>
+            <option>混合年齡班級</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="language">教學語言</label>
+          <select id="language">
+            <option selected>繁體中文（臺灣華語）</option>
+            <option>簡體中文（普通話）</option>
+            <option>繁體中文，搭配日文解釋</option>
+            <option>繁體中文，搭配英文解釋</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="duration">教學時間</label>
+          <select id="duration">
+            <option>約 10 分鐘</option>
+            <option selected>約 15–20 分鐘</option>
+            <option>約 30 分鐘</option>
+            <option>約 45–50 分鐘</option>
+            <option>依生詞數量安排</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>03｜設定簡報需求</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="slides">簡報頁數</label>
+          <select id="slides">
+            <option>5–7 頁</option>
+            <option selected>8–10 頁</option>
+            <option>11–15 頁</option>
+            <option>由 AI 依內容安排</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="style">簡報風格</label>
+          <select id="style">
+            <option selected>清楚、簡潔、圖像輔助</option>
+            <option>活潑、有趣、適合互動</option>
+            <option>學術、正式、重點整理</option>
+            <option>生活化、情境式教學</option>
+            <option>極簡、留白、重視版面</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="focus">教學重點</label>
+          <select id="focus">
+            <option selected>詞義、詞性、搭配詞、例句</option>
+            <option>詞義辨析與近義詞比較</option>
+            <option>情境理解與實際運用</option>
+            <option>發音、字形與詞義</option>
+            <option>綜合教學，依每個詞彙調整</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="activity">課堂練習</label>
+          <select id="activity">
+            <option>選擇題與填空題</option>
+            <option>配對、分類與造句</option>
+            <option>情境對話與角色扮演</option>
+            <option>口說互動活動</option>
+            <option selected>混合練習（由簡到難）</option>
+            <option>不需要練習題</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="extra">其他要求（選填）</label>
+        <textarea id="extra" class="small-area" placeholder="例如：每個生詞至少提供兩個例句；例句要符合臺灣日常用語。"></textarea>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="generatePrompt()">生成簡報提示詞</button>
+        <button class="ghost" onclick="resetForm()">清空重填</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>04｜生成結果</h2>
+      <textarea id="output" readonly placeholder="完成上方設定後，點選「生成簡報提示詞」，結果會顯示在這裡。"></textarea>
+      <div class="actions">
+        <button class="primary" onclick="copyPrompt()">複製提示詞</button>
+        <button class="secondary" onclick="downloadPrompt()">下載 TXT</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <p class="note">本工具產生的是「簡報製作提示詞」，不是直接產生 PowerPoint 檔案。請將提示詞複製到你使用的 AI 工具，再請 AI 依照內容製作簡報。</p>
+    </section>
+  </main>
+
+  <footer>華語教學備課系統｜生詞簡報製作提示詞生成器</footer>
+
+  <script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    function generatePrompt() {
+      const words = val('words');
+      const status = document.getElementById('status');
+      if (!words) {
+        status.textContent = '請先輸入至少一個生詞，再生成提示詞。';
+        document.getElementById('words').focus();
+        return;
+      }
+      const wordList = words.split(/\n+/).map(x => x.trim()).filter(Boolean)
+        .map((x, i) => `${i + 1}. ${x}`).join('\n');
+
+      const prompt = `你是一位具有華語教學經驗的教材設計者。請根據以下資料，設計一份適合課堂使用的「生詞教學簡報」。
+
+【一、教學基本資料】
+- 學生程度：${val('level')}
+- 學生對象：${val('age')}
+- 教學語言：${val('language')}
+- 預計教學時間：${val('duration')}
+- 簡報頁數：${val('slides')}
+
+【二、教學內容】
+生詞清單：
+${wordList}
+
+課文、課程主題或補充資料：
+${val('context') || '未提供，請依生詞本身設計合理且生活化的教學情境。'}
+
+【三、教學重點】
+${val('focus')}
+
+請依照學生程度，為每個生詞提供適當的教學內容。可依詞彙性質調整，不必每個詞都使用完全相同的格式。內容應包含：
+1. 生詞、詞性與清楚易懂的詞義解釋。
+2. 必要時補充常見搭配詞、使用限制或容易混淆的詞語。
+3. 符合學生程度與臺灣華語使用情境的例句。
+4. 適合該生詞的圖片或情境示意建議；圖片應能幫助學生理解詞義。
+5. 學生常見錯誤或教師講解時需要注意的地方。
+
+【四、簡報設計】
+- 視覺風格：${val('style')}
+- 課堂練習方式：${val('activity')}
+- 每頁只呈現清楚的核心重點，避免文字過多。
+- 安排由理解、辨認到實際運用的教學順序。
+- 請標示每一頁的標題、投影片文字、圖片建議，以及教師可以如何引導學生。
+- 練習題請附正確答案或參考答案。
+
+【五、其他要求】
+${val('extra') || '沒有其他要求。'}
+
+【六、輸出格式】
+請依序輸出每一張投影片的完整內容，格式如下：
+- 第 X 頁：投影片標題
+- 投影片呈現文字
+- 圖片／視覺設計建議
+- 教師講解與引導方式
+
+最後請檢查所有詞義、例句與練習題是否一致，並確認內容符合指定的學生程度。不要自行增加清單以外的核心生詞。`;
+
+      document.getElementById('output').value = prompt;
+      status.textContent = '已生成提示詞！你可以複製或下載。';
+      document.getElementById('output').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function copyPrompt() {
+      const output = document.getElementById('output');
+      const status = document.getElementById('status');
+      if (!output.value) { status.textContent = '請先生成提示詞。'; return; }
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = '已複製提示詞，可以貼到 AI 工具中使用。';
+      } catch (e) {
+        output.focus(); output.select();
+        status.textContent = '請長按選取文字並複製。';
+      }
+    }
+
+    function downloadPrompt() {
+      const text = document.getElementById('output').value;
+      const status = document.getElementById('status');
+      if (!text) { status.textContent = '請先生成提示詞。'; return; }
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = '生詞簡報製作提示詞.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = '已開始下載 TXT 檔案。';
+    }
+
+    function resetForm() {
+      ['words','context','extra'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('level').value = '中級（B1–B2）';
+      document.getElementById('age').value = '成人學習者';
+      document.getElementById('language').value = '繁體中文（臺灣華語）';
+      document.getElementById('duration').value = '約 15–20 分鐘';
+      document.getElementById('slides').value = '8–10 頁';
+      document.getElementById('style').value = '清楚、簡潔、圖像輔助';
+      document.getElementById('focus').value = '詞義、詞性、搭配詞、例句';
+      document.getElementById('activity').value = '混合練習（由簡到難）';
+      document.getElementById('output').value = '';
+      document.getElementById('status').textContent = '已清空，可以重新輸入。';
+    }
+  </script>
+</body>
+</html>
