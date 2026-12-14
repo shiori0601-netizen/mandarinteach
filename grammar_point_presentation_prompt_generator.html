@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法點簡報製作提示詞生成器</title>
+<style>
+:root{--green:#245b4a;--light:#eaf3ef;--ink:#24312d;--muted:#687872;--line:#dce6e1;--bg:#f5f8f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1e4e40,#39745e);color:white;padding:34px 20px}
+.wrap{max-width:900px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.14em;opacity:.8}
+h1{font-size:clamp(25px,5vw,34px);line-height:1.25;margin:8px 0}
+header p{margin:8px 0 0;color:#e5f0eb}
+main{max-width:900px;margin:24px auto 50px;padding:0 16px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1d41330b}
+h2{font-size:19px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{margin-bottom:15px}.field:last-child{margin-bottom:0}
+label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+.hint{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+input,select,textarea{width:100%;border:1px solid #cbd9d2;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #245b4a1c}
+textarea{min-height:115px;resize:vertical}.small{min-height:78px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:var(--light);color:var(--green)}.ghost{background:#f0f3f1;color:#47564f}
+#output{min-height:290px;background:#fbfdfc}
+.note,.status{font-size:13px;color:var(--muted)}.status{min-height:22px;color:var(--green);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}.panel{padding:17px}header{padding:27px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">華語教學備課工具 · TOOL 02</div>
+<h1>語法點簡報製作提示詞生成器</h1>
+<p>整理語法形式、語意功能與使用情境，生成可交給 AI 製作教學簡報的提示詞。</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>01｜輸入語法點資料</h2>
+<div class="field">
+<label for="grammar">語法點／句型名稱 <span class="hint">例如：「一邊……一邊……」、「雖然……但是……」、「把」字句</span></label>
+<input id="grammar" placeholder="請輸入要教學的語法點">
+</div>
+<div class="field">
+<label for="meaning">語法意思與功能（選填）</label>
+<textarea id="meaning" class="small" placeholder="例如：表示兩個動作同時進行；若不確定，可以留白，請 AI 先分析並標示需要確認的地方。"></textarea>
+</div>
+<div class="field">
+<label for="materials">老師講義、課本說明或參考資料（選填） <span class="hint">可貼上課堂講義中的定義、例句、使用限制等內容。</span></label>
+<textarea id="materials" placeholder="請貼上與這個語法點有關的教材內容……"></textarea>
+</div>
+<div class="field">
+<label for="examples">已學過的例句或希望使用的例句（選填）</label>
+<textarea id="examples" class="small" placeholder="例如：我一邊聽音樂，一邊做功課。"></textarea>
+</div>
+</section>
+
+<section class="panel">
+<h2>02｜設定教學對象</h2>
+<div class="grid">
+<div class="field"><label for="level">學生程度</label><select id="level">
+<option>初級（A1–A2）</option><option selected>中級（B1–B2）</option><option>高級（C1–C2）</option><option>依教材內容判斷</option>
+</select></div>
+<div class="field"><label for="age">學生對象</label><select id="age">
+<option>成人學習者</option><option selected>大學生</option><option>青少年</option><option>兒童</option><option>混合年齡班級</option>
+</select></div>
+<div class="field"><label for="language">教學語言</label><select id="language">
+<option selected>繁體中文（臺灣華語）</option><option>繁體中文，搭配日文解釋</option><option>繁體中文，搭配英文解釋</option><option>簡體中文（普通話）</option>
+</select></div>
+<div class="field"><label for="duration">教學時間</label><select id="duration">
+<option>約 10 分鐘</option><option selected>約 15–20 分鐘</option><option>約 30 分鐘</option><option>約 45–50 分鐘</option><option>依語法難度安排</option>
+</select></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>03｜設定教學與簡報方式</h2>
+<div class="grid">
+<div class="field"><label for="approach">教學引導方式</label><select id="approach">
+<option selected>情境導入 → 意義理解 → 形式整理 → 練習</option>
+<option>例句觀察 → 歸納規則 → 練習運用</option>
+<option>教師說明 → 示範 → 引導練習</option>
+<option>問題導向與互動討論</option>
+<option>依語法點特性選擇最適合方式</option>
+</select></div>
+<div class="field"><label for="slides">簡報頁數</label><select id="slides">
+<option>5–7 頁</option><option selected>8–10 頁</option><option>11–15 頁</option><option>由 AI 依內容安排</option>
+</select></div>
+<div class="field"><label for="style">簡報風格</label><select id="style">
+<option selected>清楚、簡潔、圖像輔助</option><option>活潑、有趣、適合互動</option><option>學術、正式、重點整理</option><option>生活化、情境式教學</option><option>極簡、留白、重視版面</option>
+</select></div>
+<div class="field"><label for="practice">課堂練習</label><select id="practice">
+<option>選擇題與填空題</option><option>句子重組與改寫</option><option>情境對話與角色扮演</option><option>口說互動活動</option><option selected>混合練習（由理解到運用）</option><option>不需要練習題</option>
+</select></div>
+</div>
+<div class="field"><label for="extra">其他要求（選填）</label><textarea id="extra" class="small" placeholder="例如：請特別比較「雖然……但是……」與「可是」的差異。"></textarea></div>
+<div class="actions"><button class="primary" onclick="generate()">生成簡報提示詞</button><button class="ghost" onclick="resetForm()">清空重填</button></div>
+</section>
+
+<section class="panel">
+<h2>04｜生成結果</h2>
+<textarea id="output" readonly placeholder="完成上方設定後，點選「生成簡報提示詞」，結果會顯示在這裡。"></textarea>
+<div class="actions"><button class="primary" onclick="copyPrompt()">複製提示詞</button><button class="secondary" onclick="downloadPrompt()">下載 TXT</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<p class="note">本工具產生的是「簡報製作提示詞」，不是直接產生 PowerPoint。若提供老師講義，請要求 AI 優先依照講義內容整理，不要自行補入未經確認的規則。</p>
+</section>
+</main>
+<footer>華語教學備課系統｜語法點簡報製作提示詞生成器</footer>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+function generate(){
+ const grammar=v('grammar'),status=document.getElementById('status');
+ if(!grammar){status.textContent='請先輸入語法點名稱。';document.getElementById('grammar').focus();return;}
+ const prompt=`你是一位熟悉臺灣華語教學的教師與教材設計者。請為以下語法點設計一份可直接用於課堂教學的簡報。
+
+【一、教學基本資料】
+- 語法點：${grammar}
+- 學生程度：${v('level')}
+- 學生對象：${v('age')}
+- 教學語言：${v('language')}
+- 教學時間：${v('duration')}
+- 簡報頁數：${v('slides')}
+
+【二、語法資料】
+使用者提供的語法意思與功能：
+${v('meaning')||'未提供。請先根據參考教材分析；若資料不足，請明確標示需要教師確認之處。'}
+
+老師講義、課本說明或參考資料：
+${v('materials')||'未提供。請以可靠且符合指定程度的華語教學知識整理，並將可能有不同說法的部分標示出來。'}
+
+已提供的例句：
+${v('examples')||'未提供。請自行設計自然、正確且符合臺灣華語使用情境的例句。'}
+
+【三、語法分析要求】
+請先分析這個語法點，再安排教學內容：
+1. 說明語法的核心意義與交際功能。
+2. 整理句型結構、詞序及必要的使用條件。
+3. 說明適用情境，並提供自然的例句。
+4. 視需要比較容易混淆的相近語法，說明相同與不同之處。
+5. 指出學生可能出現的偏誤、錯誤句及教師講解時的注意事項。
+6. 不要為了填滿簡報而創造不自然或不確定的規則。
+
+【四、教學流程】
+採用以下引導方式：
+${v('approach')}
+
+請依序安排適合的教學步驟，例如：
+- 情境或問題導入
+- 例句觀察與語意理解
+- 語法形式與規則整理
+- 正確與錯誤用法比較
+- 控制性練習
+- 溝通性或生活情境運用
+
+不適合此語法點的步驟可以調整，不必硬套。
+
+【五、簡報設計】
+- 視覺風格：${v('style')}
+- 課堂練習方式：${v('practice')}
+- 每頁聚焦一個教學重點，避免文字過多。
+- 使用表格、句型框架、情境圖或流程圖輔助理解。
+- 每個例句都要自然、正確，並符合學生程度。
+- 練習題請附答案及簡短解析。
+
+【六、其他要求】
+${v('extra')||'沒有其他要求。'}
+
+【七、輸出格式】
+請逐頁輸出，且每頁包含：
+1. 投影片頁碼與標題
+2. 學生會看到的重點文字
+3. 例句、句型或視覺呈現建議
+4. 教師講解與提問引導
+5. 若有練習題，提供答案與解析
+
+最後請檢查語法說明、句型結構、例句與練習題是否一致。若有參考講義，應以講義為主要依據；若講義沒有提供某項資訊，請清楚標示，不要假裝資料來自講義。`;
+ document.getElementById('output').value=prompt;status.textContent='已生成提示詞！可以複製或下載。';
+ document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function copyPrompt(){
+ const out=document.getElementById('output'),s=document.getElementById('status');
+ if(!out.value){s.textContent='請先生成提示詞。';return;}
+ try{await navigator.clipboard.writeText(out.value);s.textContent='已複製提示詞，可以貼到 AI 工具中使用。';}
+ catch(e){out.focus();out.select();s.textContent='請長按選取文字並複製。';}
+}
+function downloadPrompt(){
+ const t=document.getElementById('output').value,s=document.getElementById('status');
+ if(!t){s.textContent='請先生成提示詞。';return;}
+ const url=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='語法點簡報製作提示詞.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);s.textContent='已開始下載 TXT 檔案。';
+}
+function resetForm(){
+ ['grammar','meaning','materials','examples','extra'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('level').value='中級（B1–B2）';document.getElementById('age').value='大學生';
+ document.getElementById('language').value='繁體中文（臺灣華語）';document.getElementById('duration').value='約 15–20 分鐘';
+ document.getElementById('approach').selectedIndex=0;document.getElementById('slides').value='8–10 頁';
+ document.getElementById('style').selectedIndex=0;document.getElementById('practice').value='混合練習（由理解到運用）';
+ document.getElementById('output').value='';document.getElementById('status').textContent='已清空，可以重新輸入。';
+}
+</script>
+</body>
+</html>
