@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞示意表徵圖／影片生成器</title>
+<style>
+:root{--green:#245b4a;--light:#eaf3ef;--ink:#24312d;--muted:#687872;--line:#dce6e1;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1e4e40,#39745e);color:white;padding:34px 20px}.wrap{max-width:900px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;opacity:.8}h1{font-size:clamp(25px,5vw,34px);line-height:1.25;margin:8px 0}header p{margin:8px 0 0;color:#e5f0eb}
+main{max-width:900px;margin:24px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1d41330b}h2{font-size:19px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{margin-bottom:15px}.field:last-child{margin-bottom:0}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}.hint{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+input,select,textarea{width:100%;border:1px solid #cbd9d2;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #245b4a1c}textarea{min-height:110px;resize:vertical}.small{min-height:75px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:var(--light);color:var(--green)}.ghost{background:#f0f3f1;color:#47564f}
+#output{min-height:300px;background:#fbfdfc}.note,.status{font-size:13px;color:var(--muted)}.status{min-height:22px;color:var(--green);margin-top:8px}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}.panel{padding:17px}header{padding:27px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">華語教學備課工具 · TOOL 03</div><h1>生詞示意表徵圖／影片生成器</h1><p>輸入生詞與教學情境，產生適合 AI 圖像或影片工具使用的視覺生成提示詞。</p></div></header>
+<main>
+<section class="panel">
+<h2>01｜輸入生詞資料</h2>
+<div class="field"><label for="word">生詞</label><input id="word" placeholder="例如：打折、逛街、合身"></div>
+<div class="field"><label for="meaning">詞義／想呈現的概念 <span class="hint">請描述這個詞在課堂中的意思，避免畫面只呈現字面物件。</span></label><textarea id="meaning" class="small" placeholder="例如：「打折」是商品降價販售，讓學生理解購物時價格降低的情境。"></textarea></div>
+<div class="field"><label for="context">使用情境或例句（選填）</label><textarea id="context" class="small" placeholder="例如：這件外套今天打八折。"></textarea></div>
+</section>
+<section class="panel">
+<h2>02｜選擇視覺素材</h2>
+<div class="grid">
+<div class="field"><label for="media">素材類型</label><select id="media"><option value="單張教學示意圖">單張教學示意圖</option><option value="連續分鏡圖（3–4 格）">連續分鏡圖（3–4 格）</option><option value="短影片（約 5–10 秒）">短影片（約 5–10 秒）</option><option value="動態情境短片（約 10–20 秒）">動態情境短片（約 10–20 秒）</option></select></div>
+<div class="field"><label for="style">視覺風格</label><select id="style"><option>簡潔扁平插畫、色彩清楚</option><option selected>溫暖可愛的教育插畫</option><option>寫實生活攝影風格</option><option>日系清新插畫</option><option>漫畫分鏡風格</option><option>3D 卡通動畫風格</option></select></div>
+<div class="field"><label for="level">學生程度</label><select id="level"><option>初級（A1–A2）</option><option selected>中級（B1–B2）</option><option>高級（C1–C2）</option></select></div>
+<div class="field"><label for="audience">學生對象</label><select id="audience"><option>成人學習者</option><option selected>大學生</option><option>青少年</option><option>兒童</option></select></div>
+<div class="field"><label for="ratio">畫面比例</label><select id="ratio"><option selected>16:9（簡報／影片）</option><option>4:3（傳統簡報）</option><option>1:1（方形圖片）</option><option>9:16（直式短影片）</option></select></div>
+<div class="field"><label for="language">提示詞語言</label><select id="language"><option selected>英文提示詞（附繁體中文說明）</option><option>繁體中文提示詞</option><option>中英雙語提示詞</option></select></div>
+</div>
+</section>
+<section class="panel">
+<h2>03｜畫面設計要求</h2>
+<div class="grid">
+<div class="field"><label for="scene">場景</label><select id="scene"><option>日常生活場景</option><option>校園場景</option><option>商店／購物場景</option><option>餐廳／飲食場景</option><option>交通／旅行場景</option><option>依生詞意思自動安排</option></select></div>
+<div class="field"><label for="people">人物設定</label><select id="people"><option>一位主要人物</option><option selected>兩位人物互動</option><option>多人群體情境</option><option>不需要人物</option></select></div>
+</div>
+<div class="field"><label for="must">必須呈現的視覺重點（選填）</label><textarea id="must" class="small" placeholder="例如：清楚呈現原價與折扣後價格的差別；人物表情自然。"></textarea></div>
+<div class="field"><label for="avoid">避免出現的內容（選填）</label><textarea id="avoid" class="small" placeholder="例如：不要出現簡體中文、不要在圖片中生成文字、不要有複雜背景。"></textarea></div>
+<div class="actions"><button class="primary" onclick="generate()">生成視覺提示詞</button><button class="ghost" onclick="resetForm()">清空重填</button></div>
+</section>
+<section class="panel">
+<h2>04｜生成結果</h2>
+<textarea id="output" readonly placeholder="完成設定後，點選「生成視覺提示詞」。"></textarea>
+<div class="actions"><button class="primary" onclick="copyPrompt()">複製提示詞</button><button class="secondary" onclick="downloadPrompt()">下載 TXT</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<p class="note">本工具負責產生圖像／影片 AI 可使用的提示詞，不會直接產生圖片或影片。請將提示詞貼到支援圖像或影片生成的 AI 工具中使用。若需呈現中文字，建議先生成不含文字的畫面，再於簡報中自行加上正確文字。</p>
+</section>
+</main>
+<footer>華語教學備課系統｜生詞示意表徵圖／影片生成器</footer>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+function generate(){
+ const word=v('word'),s=document.getElementById('status');
+ if(!word){s.textContent='請先輸入生詞。';document.getElementById('word').focus();return;}
+ const media=v('media'),isVideo=media.includes('影片')||media.includes('短片');
+ const lang=v('language');
+ const core=`Create ${media} for a Chinese language teaching material. The target vocabulary is "${word}". Meaning or concept to communicate: ${v('meaning')||'Interpret the vocabulary in a common, natural everyday context.'}. Context or example sentence: ${v('context')||'Create a clear and realistic context that demonstrates the meaning.'}. Scene: ${v('scene')}. People: ${v('people')}. Visual style: ${v('style')}. Audience: ${v('audience')}, proficiency ${v('level')}. Aspect ratio: ${v('ratio')}. Essential visual details: ${v('must')||'Make the meaning immediately understandable through visual action, objects, expressions, or context.'}. Avoid: ${v('avoid')||'Unnecessary decorative details, confusing symbolism, inaccurate cultural details, and all generated text or captions.'}.`;
+ const videoPart=isVideo?`\\n\\nVIDEO DIRECTION: Show one coherent, easy-to-follow action that communicates the vocabulary. Use natural movement, stable character appearance, clear beginning and ending, and a simple camera angle. Avoid abrupt cuts, distracting motion, or changes in character identity. If the concept involves a process, show its stages in a logical order.`:`\\n\\nIMAGE DIRECTION: Use one clear focal point and a composition that can be understood at a glance. Make the action or concept visually explicit. Keep the background simple and leave some negative space for a teacher to add labels later.`;
+ const prompt=lang==='繁體中文提示詞'?`請製作一份${media}，用於華語教學。\\n\\n目標生詞：${word}\\n詞義／概念：${v('meaning')||'請依一般生活情境呈現。'}\\n使用情境／例句：${v('context')||'請設計自然且容易理解的情境。'}\\n場景：${v('scene')}\\n人物：${v('people')}\\n風格：${v('style')}\\n學生程度：${v('level')}；對象：${v('audience')}\\n比例：${v('ratio')}\\n必須呈現：${v('must')||'以清楚的動作、物件或情境表達詞義。'}\\n避免：${v('avoid')||'避免多餘裝飾、錯誤文化細節及畫面文字。'}\\n${isVideo?'影片請呈現連貫、自然且容易理解的動作，人物外觀保持一致，並有清楚的開始與結束。':'圖片請有明確主體、簡潔背景，並保留可供教師後續加字的空間。'}\\n請勿生成錯誤的中文字。`:
+ lang==='中英雙語提示詞'?core+videoPart+`\\n\\n繁體中文摘要：請以清楚、直觀的視覺情境呈現「${word}」的意思，適合${v('level')}華語學習者。畫面避免生成文字。`:
+ core+videoPart+`\\n\\nEducational objective: Learners should be able to infer the meaning of "${word}" from the visual alone. Prioritize semantic clarity and cultural accuracy over decoration. Do not add written Chinese characters, subtitles, labels, logos, or watermarks.`;
+ document.getElementById('output').value=`【生詞】${word}\\n【素材類型】${media}\\n【中文設計摘要】以${v('style')}呈現「${word}」，適合${v('level')}、${v('audience')}。\\n\\n【AI 生成提示詞】\\n${prompt}`;
+ s.textContent='已生成視覺提示詞！可以複製或下載。';document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function copyPrompt(){const o=document.getElementById('output'),s=document.getElementById('status');if(!o.value){s.textContent='請先生成提示詞。';return;}try{await navigator.clipboard.writeText(o.value);s.textContent='已複製提示詞！';}catch(e){o.focus();o.select();s.textContent='請長按選取文字並複製。';}}
+function downloadPrompt(){const t=document.getElementById('output').value,s=document.getElementById('status');if(!t){s.textContent='請先生成提示詞。';return;}const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='生詞示意圖影片生成提示詞.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);s.textContent='已開始下載 TXT 檔案。';}
+function resetForm(){['word','meaning','context','must','avoid'].forEach(id=>document.getElementById(id).value='');document.getElementById('media').selectedIndex=0;document.getElementById('style').selectedIndex=1;document.getElementById('level').selectedIndex=1;document.getElementById('audience').selectedIndex=1;document.getElementById('ratio').selectedIndex=0;document.getElementById('language').selectedIndex=0;document.getElementById('scene').selectedIndex=0;document.getElementById('people').selectedIndex=1;document.getElementById('output').value='';document.getElementById('status').textContent='已清空，可以重新輸入。';}
+</script>
+</body></html>
