@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Gap 資訊差工作單生成器</title>
+<style>
+:root{--green:#245b4a;--light:#eaf3ef;--ink:#24312d;--muted:#687872;--line:#dce6e1;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#1e4e40,#39745e);color:white;padding:34px 20px}.wrap{max-width:920px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.14em;opacity:.8}h1{font-size:clamp(25px,5vw,34px);line-height:1.25;margin:8px 0}header p{margin:8px 0 0;color:#e5f0eb}
+main{max-width:920px;margin:24px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #1d41330b}h2{font-size:19px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{margin-bottom:15px}.field:last-child{margin-bottom:0}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}.hint{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+input,select,textarea{width:100%;border:1px solid #cbd9d2;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:white;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #245b4a1c}textarea{min-height:105px;resize:vertical}.small{min-height:76px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{border:0;border-radius:10px;padding:11px 17px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:var(--light);color:var(--green)}.ghost{background:#f0f3f1;color:#47564f}
+#output{min-height:440px;background:#fbfdfc}.note,.status{font-size:13px;color:var(--muted)}.status{min-height:22px;color:var(--green);margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:0}.panel{padding:17px}header{padding:27px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">華語教學備課工具 · TOOL 05</div>
+<h1>Information Gap 資訊差工作單生成器</h1>
+<p>設計 A、B 雙方各自持有不同資訊的任務，讓學生透過提問與溝通完成共同目標。</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>01｜設定活動主題</h2>
+<div class="field"><label for="topic">活動主題／生活情境</label><input id="topic" placeholder="例如：安排週末旅行、尋找共同空堂、規劃班級聚餐"></div>
+<div class="field"><label for="goal">溝通任務與共同目標 <span class="hint">例如：兩人交換資訊後，排出最適合的行程。</span></label><textarea id="goal" class="small" placeholder="請描述學生最後要一起完成什麼任務。"></textarea></div>
+<div class="field"><label for="vocab">指定詞彙、句型或課程內容（選填）</label><textarea id="vocab" class="small" placeholder="例如：星期、時間、交通方式、比較句、因為……所以……"></textarea></div>
+</section>
+
+<section class="panel">
+<h2>02｜設定學生與活動方式</h2>
+<div class="grid">
+<div class="field"><label for="level">學生程度</label><select id="level"><option>初級（A1–A2）</option><option selected>中級（B1–B2）</option><option>高級（C1–C2）</option></select></div>
+<div class="field"><label for="age">學生對象</label><select id="age"><option>成人學習者</option><option selected>大學生</option><option>青少年</option><option>兒童</option></select></div>
+<div class="field"><label for="time">活動時間</label><select id="time"><option>5–10 分鐘</option><option selected>10–15 分鐘</option><option>15–20 分鐘</option><option>20–30 分鐘</option></select></div>
+<div class="field"><label for="group">分組方式</label><select id="group"><option selected>兩人一組（A／B）</option><option>三人一組（A／B／C）</option><option>小組合作（3–4 人）</option></select></div>
+<div class="field"><label for="difficulty">任務難度</label><select id="difficulty"><option>簡單：資訊配對與填空</option><option selected>中等：提問、紀錄與共同決策</option><option>進階：比較、協商與解決問題</option></select></div>
+<div class="field"><label for="language">工作單語言</label><select id="language"><option selected>繁體中文（臺灣華語）</option><option>繁體中文，附日文指示</option><option>繁體中文，附英文指示</option></select></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>03｜設計資訊差任務</h2>
+<div class="grid">
+<div class="field"><label for="gap">資訊分配方式</label><select id="gap"><option selected>A、B 各持有部分不同資訊，必須互相詢問</option><option>A 有表格，B 有文字線索</option><option>每人持有不同線索卡，需整合答案</option><option>依主題設計最合適的資訊差</option></select></div>
+<div class="field"><label for="outputtype">學生完成成果</label><select id="outputtype"><option>填寫共同表格</option><option>完成時間表／行程表</option><option>找出共同答案或配對</option><option selected>討論後做出共同決定，並說明理由</option><option>完成問題解決任務</option></select></div>
+</div>
+<div class="field"><label for="questions">希望學生練習的提問句型（選填）</label><textarea id="questions" class="small" placeholder="例如：你星期幾有空？你知道……嗎？哪一個比較……？"></textarea></div>
+<div class="field"><label for="constraints">限制條件／必要資訊（選填）</label><textarea id="constraints" class="small" placeholder="例如：預算每人不超過 500 元；至少安排兩個活動；A、B 的資訊不能直接互看。"></textarea></div>
+<div class="field"><label for="extra">其他教學要求（選填）</label><textarea id="extra" class="small" placeholder="例如：請提供教師操作流程、活動後反思問題及參考答案。"></textarea></div>
+<div class="actions"><button class="primary" onclick="generate()">生成資訊差工作單</button><button class="ghost" onclick="resetForm()">清空重填</button></div>
+</section>
+
+<section class="panel">
+<h2>04｜生成結果</h2>
+<textarea id="output" readonly placeholder="完成設定後，點選「生成資訊差工作單」。"></textarea>
+<div class="actions"><button class="primary" onclick="copyPrompt()">複製工作單內容</button><button class="secondary" onclick="downloadText()">下載 TXT</button><button class="secondary" onclick="printOutput()">列印／另存 PDF</button></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<p class="note">本工具會生成可供教師檢查與編輯的 A／B 資訊差工作單文字。請確認 A、B 兩份資料確實互補、沒有任何一方單獨就能完成任務，再列印給學生使用。</p>
+</section>
+</main>
+<footer>華語教學備課系統｜Information Gap 資訊差工作單生成器</footer>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+function generate(){
+ const topic=v('topic'),s=document.getElementById('status');
+ if(!topic){s.textContent='請先輸入活動主題。';document.getElementById('topic').focus();return;}
+ const prompt=`你是一位熟悉華語教學與溝通式教學法的教師。請設計一份可直接列印使用的 Information Gap（資訊差）活動工作單。
+
+【一、活動基本資料】
+- 主題／情境：${topic}
+- 共同溝通目標：${v('goal')||'請依主題設計一個明確、需要雙方合作才能完成的目標。'}
+- 學生程度：${v('level')}
+- 學生對象：${v('age')}
+- 活動時間：${v('time')}
+- 分組方式：${v('group')}
+- 任務難度：${v('difficulty')}
+- 工作單語言：${v('language')}
+
+【二、課程語言內容】
+指定詞彙／句型／課程內容：
+${v('vocab')||'請選擇符合學生程度且與主題相關的實用語言內容。'}
+
+希望練習的提問句型：
+${v('questions')||'請提供符合程度、自然且完成任務時真正用得到的提問句型。'}
+
+【三、資訊差設計】
+資訊分配方式：${v('gap')}
+學生最後成果：${v('outputtype')}
+限制條件／必要資訊：
+${v('constraints')||'請設計合理的任務條件，確保雙方都需要交換資訊。'}
+
+請嚴格遵守資訊差活動原則：
+1. A、B 學生拿到的資訊必須不同，而且彼此互補。
+2. A 不能只看自己的工作單就完成任務，B 也不能。
+3. 工作單不得直接列出對方持有的關鍵答案。
+4. 學生必須透過提問、確認、記錄、比較或協商取得缺少的資訊。
+5. 資訊量與語言難度要符合指定程度及活動時間。
+6. 任務應有明確且可檢查的共同成果，不要只是兩人輪流朗讀資料。
+
+【四、請輸出以下完整內容】
+A. 教師版
+- 活動名稱、教學目標、所需材料
+- 課前準備與分組方式
+- 活動流程與建議時間
+- 教師觀察重點
+- 完整答案或參考答案
+- 活動後延伸問題
+
+B. 學生 A 工作單
+- 學生看得懂的簡短指示
+- A 專屬資訊、線索或表格
+- A 需要向 B 詢問的問題提示
+- 記錄答案及完成共同任務的空間
+
+C. 學生 B 工作單
+- 學生看得懂的簡短指示
+- B 專屬資訊、線索或表格
+- B 需要向 A 詢問的問題提示
+- 記錄答案及完成共同任務的空間
+
+D. 語言支援
+- 必要詞彙與句型
+- 可直接使用的問句及回答句
+- 視程度提供較簡單或較進階的表達方式
+
+【五、品質檢查】
+請在輸出最後自行檢查：
+- A、B 資訊是否真的不對稱且互補？
+- 是否一定要透過口語互動才能完成？
+- A、B 是否都需要發問及提供資訊？
+- 是否存在唯一答案；若有多種合理答案，請列出評量標準。
+- 教師版答案是否能由 A、B 的資訊推導出來？
+
+其他要求：
+${v('extra')||'無。'}
+
+請使用清楚的標題、表格與可列印的版面文字，將教師版、學生 A 版、學生 B 版分開呈現。不要讓學生版出現對方的答案或教師版解答。`;
+ document.getElementById('output').value=prompt;
+ s.textContent='已生成工作單提示詞！請檢查 A、B 資訊分配，再交給 AI 製作完整工作單。';
+ document.getElementById('output').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function copyPrompt(){const o=document.getElementById('output'),s=document.getElementById('status');if(!o.value){s.textContent='請先生成工作單內容。';return;}try{await navigator.clipboard.writeText(o.value);s.textContent='已複製內容！';}catch(e){o.focus();o.select();s.textContent='請長按選取文字並複製。';}}
+function downloadText(){const t=v('output'),s=document.getElementById('status');if(!t){s.textContent='請先生成工作單內容。';return;}const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='Information_Gap_資訊差工作單提示詞.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);s.textContent='已開始下載 TXT。';}
+function printOutput(){const t=v('output'),s=document.getElementById('status');if(!t){s.textContent='請先生成工作單內容。';return;}const w=window.open('','_blank');if(!w){s.textContent='瀏覽器封鎖了彈出視窗，請允許後再試。';return;}w.document.write('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Information Gap 工作單內容</title><style>body{font-family:Arial,"Noto Sans TC",sans-serif;line-height:1.7;white-space:pre-wrap;padding:28px;color:#222}h1{font-size:20px}</style></head><body><h1>Information Gap 資訊差工作單生成內容</h1><div></div></body></html>');w.document.querySelector('div').textContent=t;w.document.close();w.focus();w.print();}
+function resetForm(){['topic','goal','vocab','questions','constraints','extra'].forEach(id=>document.getElementById(id).value='');document.getElementById('level').selectedIndex=1;document.getElementById('age').selectedIndex=1;document.getElementById('time').selectedIndex=1;document.getElementById('group').selectedIndex=0;document.getElementById('difficulty').selectedIndex=1;document.getElementById('language').selectedIndex=0;document.getElementById('gap').selectedIndex=0;document.getElementById('outputtype').selectedIndex=3;document.getElementById('output').value='';document.getElementById('status').textContent='已清空，可以重新輸入。';}
+</script>
+</body></html>
